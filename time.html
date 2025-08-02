@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Auto Date & Time</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 100px;
+    }
+    #datetime {
+      font-size: 2rem;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="datetime">Loading...</div>
+
+  <script>
+    function updateDateTime() {
+      const now = new Date();
+      const date = now.toLocaleDateString();
+      const time = now.toLocaleTimeString();
+
+      document.getElementById('datetime').textContent = `${date} ${time}`;
+    }
+
+    // Call once to show immediately
+    updateDateTime();
+
+    // Then update every second
+    setInterval(updateDateTime, 1000);
+  </script>
+
+</body>
+</html>
